@@ -95,13 +95,16 @@
         </div>
 
         <div class="row">
-          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
             <h3 class="resume-title">Professional Experience</h3>
             {% for job in RESUME.experience %}
             <div class="resume-item">
               <h4>{{ job.title }}</h4>
               <h5>{{ job.dates }}</h5>
               <p><em>{{ job.place }}</em></p>
+              {% if job.summary %}
+              <p>{{ job.summary }}
+              {% endif %}
               {% if job.bullets %}
               <ul>
                 {% for bullet in job.bullets %}

@@ -12,5 +12,4 @@ order:
   - connectwise-siem
   - van-led-controller
   - django-custom-admin-pages
-  - dailygroove
 ---
