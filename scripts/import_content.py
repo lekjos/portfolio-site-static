@@ -9,8 +9,11 @@
 
 Reads ../../portfolio-site/main_content.json (dumpdata of the Project/Image/
 Embed models) and ../../portfolio-site/PortfolioSite/media/images/, and
-writes one Markdown file per project into content/, plus copies referenced
-images into content/images/.
+writes one Markdown file per project into content/projects/, plus copies
+referenced images into content/images/. Project order lives in
+data/project_order.md (a single ordered slug list), not per-file, so this
+script only creates that file if it's missing -- it never overwrites manual
+reordering on a rerun.
 
 Run with: uv run scripts/import_content.py
 """
@@ -32,6 +35,7 @@ MEDIA_IMAGES_DIR = DJANGO_ROOT / "PortfolioSite" / "media" / "images"
 CONTENT_DIR = PROJECT_ROOT / "content"
 PROJECTS_DIR = CONTENT_DIR / "projects"
 OUT_IMAGES_DIR = CONTENT_DIR / "images"
+PROJECT_ORDER_PATH = PROJECT_ROOT / "data" / "project_order.md"
 
 # Tags markdownify can round-trip faithfully for this dataset's HTML. Anything
 # outside this set falls back to raw HTML rather than an approximated
@@ -121,10 +125,12 @@ def main():
     published_count = 0
     draft_count = 0
     projects_written = 0
+    ordered_slugs = []
 
     for project in sorted(projects, key=lambda p: p["fields"]["order"]):
         f = project["fields"]
         slug = f["slug"]
+        ordered_slugs.append(slug)
 
         metadata = {}
         metadata["title"] = f["title"]
@@ -142,8 +148,6 @@ def main():
         tags = parse_tags(f.get("keywords"))
         if tags:
             metadata["tags"] = tags
-
-        metadata["portfolio_order"] = f["order"]
 
         # --- gallery ---
         image_pks = f.get("images") or []
@@ -198,11 +202,26 @@ def main():
         out_path.write_text(f"---\n{frontmatter}---\n\n{body}\n", encoding="utf-8")
         projects_written += 1
 
+    if PROJECT_ORDER_PATH.exists():
+        order_note = f"{PROJECT_ORDER_PATH} already exists; left untouched (manual reordering preserved)."
+    else:
+        PROJECT_ORDER_PATH.parent.mkdir(parents=True, exist_ok=True)
+        order_yaml = yaml.dump(
+            {"title": "Project Order", "order": ordered_slugs},
+            Dumper=yaml.SafeDumper,
+            sort_keys=False,
+            allow_unicode=True,
+            default_flow_style=False,
+        )
+        PROJECT_ORDER_PATH.write_text(f"---\n{order_yaml}---\n", encoding="utf-8")
+        order_note = f"Created {PROJECT_ORDER_PATH} from Project.order."
+
     # --- summary ---
     print()
     print("=== Import summary ===")
     print(f"Projects written: {projects_written} ({published_count} published, {draft_count} draft)")
     print(f"Images copied: {len(copied_images)}")
+    print(order_note)
     print()
     if case_mismatches:
         print(f"Case-insensitive filename matches ({len(case_mismatches)}):")

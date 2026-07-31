@@ -20,7 +20,6 @@ tags:
 - Medic
 - army
 - army medic
-portfolio_order: 7
 gallery:
 - image: images/ECS-SBIR-with-HaptX-and-Mayo-Clinic.jpg
   title: Army medic using the TC3Sim with HaptX Gloves DK2

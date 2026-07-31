@@ -3,7 +3,6 @@ title: DailyGroove
 slug: dailygroove
 date: '2025-11-24 19:25:12'
 status: published
-portfolio_order: 14
 gallery:
 - image: images/dailygroove-home-page.png
   title: Daily Groove Home Page

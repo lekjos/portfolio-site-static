@@ -14,7 +14,6 @@ tags:
 - haptx
 - haptx gloves
 - haptx gloves dk2
-portfolio_order: 8
 gallery:
 - image: images/actuator-testbed-system.jpg
   title: System view of haptic actuator life testbed

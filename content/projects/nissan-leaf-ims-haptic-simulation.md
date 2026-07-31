@@ -19,7 +19,6 @@ tags:
 - Nissan Leaf
 - simulation
 - design
-portfolio_order: 5
 gallery:
 - image: images/nissan-ims-over-shoulder.webp
   title: Man using HaptX Gloves to interact with Nissan IMS

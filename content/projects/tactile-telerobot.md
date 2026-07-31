@@ -14,7 +14,6 @@ tags:
 - haptx
 - haptx gloves
 - haptx gloves dk2
-portfolio_order: 1
 gallery:
 - image: images/telerobot-bezos.webp
   title: Jeff Bezos operating the Tactile Telerobot

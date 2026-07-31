@@ -9,7 +9,6 @@ tags:
 - trademarks
 - intellectual property
 - IP
-portfolio_order: 3
 gallery:
 - image: images/patents-hero.jpg
   title: Patent Hero Image

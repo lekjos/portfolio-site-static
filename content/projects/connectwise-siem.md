@@ -11,7 +11,6 @@ tags:
 - Redis
 - Postgres
 - Connectwise
-portfolio_order: 11
 gallery:
 - image: images/56207859-6B73-4D59-A73B-D33798C7CA05.png
   title: Connectwise SIEM

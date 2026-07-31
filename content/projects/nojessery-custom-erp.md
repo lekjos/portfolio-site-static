@@ -15,7 +15,6 @@ tags:
 - kpi
 - sales
 - hris
-portfolio_order: 4
 gallery:
 - image: images/NoJessery-integrations.png
   title: Overview diagram of NoJessery

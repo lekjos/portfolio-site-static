@@ -15,7 +15,6 @@ tags:
 - training
 - haptic
 - haptic training
-portfolio_order: 9
 gallery:
 - image: images/pump-panel-operator.png
   title: Man using HaptX Gloves to interact with Pump Panel Simulator

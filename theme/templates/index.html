@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block page_content %}
 
-{% set portfolio_articles = articles|sort(attribute='portfolio_order') %}
+{% set portfolio_articles = articles|project_order(PROJECT_ORDER) %}
 
   <!-- ======= Hero Section ======= -->
   <section id="hero" class="d-flex flex-column justify-content-center align-items-center">
@@ -54,17 +54,7 @@
             <img src="{{ SITEURL }}/theme/img/profile-img.jpg" class="img-fluid" alt="Headshot of Leif Kjos">
           </div>
           <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
-            <h3>Hi, I'm Leif.</h3>
-            <p>
-              I love working with technology companies to bring products to market. I started as a Mechanical Engineer and then taught myself to code.
-            </p>
-            <p>
-              I also consult for small-medium businesses, helping them make the right data-driven decisions. My clients are interested in using technology to scale their business, ensuring quality with repeatable processes, and focusing their effort on the highest impact problem.
-              With 9 years of experience in startup operations, a passion for data, and the technical know-how to implement solutions, I can help you bring your business to the next level.
-            </p>
-            <p>
-              I also love big wall climbing, cycling, reading, and skate skiing.
-            </p>
+            {{ ABOUT }}
           </div>
         </div>
 
@@ -78,56 +68,20 @@
 
         <div class="section-title">
           <h2>Skills</h2>
-          <p>Here's a few of the technologies and methodologies I'm most familiar with:</p>
+          <p>{{ SKILLS.intro }}</p>
         </div>
 
-        <div class="row skills-content">
+        {% for row in SKILLS.groups|batch(3) %}
+        <div class="row skills-content{{ ' justify-content-center' if row|length < 3 }}">
+          {% for item in row %}
           <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bx-code-alt mb-4"></i>
-            <h2 class="mb-3"> Languages</h2>
-            <p class="text-muted"> Python, JavaScript, C++, HTML/CSS, Git, Bash</p>
+            <i class="bx {{ item.icon }} mb-4"></i>
+            <h2 class="mb-3"> {{ item.title }}</h2>
+            <p class="text-muted"> {{ item.text }}</p>
           </div>
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bxs-analyse mb-4"></i>
-            <h2 class="mb-3"> Frameworks</h2>
-            <p class="text-muted">Django, React, Flask, MUI, Bootstrap, Wx</p>
-          </div>
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bxs-data mb-4"></i>
-            <h2 class="mb-3"> Databases</h2>
-            <p class="text-muted"> SQL, Postgres, NoSQL, ElasticSearch</p>
-          </div>
+          {% endfor %}
         </div>
-        <div class="row skills-content">
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bx-line-chart mb-4"></i>
-            <h2 class="mb-3"> Visualization</h2>
-            <p class="text-muted"> Tableau, PowerBI</p>
-          </div>
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bx-test-tube mb-4"></i>
-            <h2 class="mb-3"> Testing & CI</h2>
-            <p class="text-muted"> PyTest, Jest, Jenkins, UnitTest, Docker</p>
-          </div>
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bx-git-branch mb-4"></i>
-            <h2 class="mb-3"> Paradigms & APIs</h2>
-            <p class="text-muted"> OOP, MVC, TDD, GraphQL, OAuth2.0</p>
-          </div>
-        </div>
-        <div class="row skills-content justify-content-center">
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bxs-compass mb-4"></i>
-            <h2 class="mb-3"> Project Management</h2>
-            <p class="text-muted"> PMP-trained, Agile, SCRUM</p>
-          </div>
-          <div class="col-md-4 my-3 skill-group text-center">
-            <i class="bx bx-conversation mb-4"></i>
-            <h2 class="mb-3"> Product Management</h2>
-            <p class="text-muted"> Survey Design, A-B Testing, JIRA</p>
-          </div>
-
-        </div>
+        {% endfor %}
 			</div>
 
     </section><!-- End Skills Section -->
@@ -187,41 +141,17 @@
 
         <div class="section-title">
           <h2>Services</h2>
-          <p>Get help selecting and implementing the right software for your business, building integrations between existing systems, or developing a custom solution that precisely meets your needs.
-          I'll work with you and help you find the right approach for your needs, timeline, and budget.</p>
+          <p>{{ SERVICES.intro }}</p>
         </div>
 
         <div class="row">
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up">
-            <div class="icon"><i class="bx bx-code-alt"></i></div>
-            <h4 class="title">Develop</h4>
-            <p class="description">Build out a custom enterprise resource management system that meets your business needs.</p>
+          {% for item in SERVICES.entries %}
+          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up"{% if loop.index0 %} data-aos-delay="{{ loop.index0 * 100 }}"{% endif %}>
+            <div class="icon"><i class="bx {{ item.icon }}"></i></div>
+            <h4 class="title">{{ item.title }}</h4>
+            <p class="description">{{ item.text }}</p>
           </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="100">
-            <div class="icon"><i class="bx bx-git-compare"></i></div>
-            <h4 class="title">Integrate</h4>
-            <p class="description">Connect existing applications and data sources to minimize errors and costs. </p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="200">
-            <div class="icon"><i class="bx bx-analyse"></i></div>
-            <h4 class="title">Analyze</h4>
-            <p class="description">Model your business and customers to predict growth and describe your customers with grouping analysis.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="300">
-            <div class="icon"><i class='bx bx-bar-chart'></i></div>
-            <h4 class="title">Visualize</h4>
-            <p class="description">Create actionable dashboards and real-time charts of KPIs.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="400">
-            <div class="icon"><i class="bx bx-lock"></i></div>
-            <h4 class="title">Secure</h4>
-            <p class="description">Protect your customer and employee data with a security audit, training, and policy refresh.</p>
-          </div>
-          <div class="col-lg-4 col-md-6 icon-box" data-aos="fade-up" data-aos-delay="500">
-            <div class="icon"><i class="bx bx-trending-up"></i></div>
-            <h4 class="title">Scale Up</h4>
-            <p class="description">Expand your business, enter new verticals, or launch a new product.</p>
-          </div>
+          {% endfor %}
         </div>
       </section><!-- End Services Section -->
       <!-- ======= Contact Section ======= -->

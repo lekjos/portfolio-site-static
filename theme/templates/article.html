@@ -15,7 +15,7 @@
 {% endblock %}
 
 {% block page_content %}
-{% set ordered_projects = articles|sort(attribute='portfolio_order') %}
+{% set ordered_projects = articles|project_order(PROJECT_ORDER) %}
 {% set project_index = ordered_projects.index(article) %}
 {% set previous_article = ordered_projects[project_index - 1] if project_index > 0 else None %}
 {% set next_article = ordered_projects[project_index + 1] if project_index < ordered_projects|length - 1 else None %}

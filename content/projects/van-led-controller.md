@@ -11,7 +11,6 @@ tags:
 - van
 - camper van
 - van conversion
-portfolio_order: 12
 gallery:
 - image: images/van_led_sparks_UWqNTIF.jpg
   title: Using an angle grinder on a van, lots of sparks

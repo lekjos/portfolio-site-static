@@ -16,7 +16,6 @@ tags:
 - haptx gloves
 - haptx gloves DK2
 - DK2
-portfolio_order: 2
 gallery:
 - image: images/dk2-hero.jpg
   title: HaptX Gloves DK2 close up of back of hand

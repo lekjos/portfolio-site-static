@@ -1,3 +1,4 @@
+import logging
 import sys
 from pathlib import Path
 
@@ -5,6 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from frontmatter import split_frontmatter  # noqa: E402
 from markdown import Markdown  # noqa: E402
+
+logger = logging.getLogger(__name__)
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -17,6 +20,14 @@ def _load_data(name):
     return metadata
 
 
+def _load_data_body(name):
+    """Read data/<name>.md and render its Markdown body (not the
+    frontmatter) to HTML. Used for flowing prose sections like About."""
+    text = (DATA_DIR / f"{name}.md").read_text(encoding="utf-8")
+    _, body = split_frontmatter(text)
+    return Markdown(output_format="html5").convert(body)
+
+
 def _render_markdown(text):
     """Jinja filter: render one Markdown string inline, stripping the
     single wrapping <p> that python-markdown adds around short snippets
@@ -27,6 +38,29 @@ def _render_markdown(text):
     if html.startswith("<p>") and html.endswith("</p>") and html.count("<p>") == 1:
         html = html[len("<p>") : -len("</p>")]
     return html
+
+
+PROJECT_ORDER = _load_data("project_order").get("order", [])
+
+
+def _order_by_slug_list(articles, slugs):
+    """Jinja filter: sort articles by their position in a slug list (e.g.
+    PROJECT_ORDER), instead of a per-article order field. Articles whose
+    slug is missing from the list are appended alphabetically, with a
+    build warning, rather than failing the build."""
+    position = {slug: i for i, slug in enumerate(slugs)}
+    known = sorted(
+        (a for a in articles if a.slug in position), key=lambda a: position[a.slug]
+    )
+    unknown = [a for a in articles if a.slug not in position]
+    if unknown:
+        logger.warning(
+            "Projects missing from data/project_order.md (appended "
+            "alphabetically): %s",
+            ", ".join(sorted(a.slug for a in unknown)),
+        )
+    return known + sorted(unknown, key=lambda a: a.title)
+
 
 AUTHOR = "Leif Kjos"
 SITENAME = "Leif Kjos"
@@ -43,8 +77,14 @@ READERS = {"md": YAMLMarkdownReader}
 
 DEFAULT_PAGINATION = False
 
-JINJA_FILTERS = {"markdown": _render_markdown}
-JINJA_GLOBALS = {"RESUME": _load_data("resume")}
+JINJA_FILTERS = {"markdown": _render_markdown, "project_order": _order_by_slug_list}
+JINJA_GLOBALS = {
+    "RESUME": _load_data("resume"),
+    "PROJECT_ORDER": PROJECT_ORDER,
+    "ABOUT": _load_data_body("about"),
+    "SKILLS": _load_data("skills"),
+    "SERVICES": _load_data("services"),
+}
 
 THEME = "theme"
 
