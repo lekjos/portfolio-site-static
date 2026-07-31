@@ -2,6 +2,7 @@
 title: Actuator Life Testbed
 slug: actuator-life-testbed
 date: '2022-03-29 18:08:31'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: I designed and built two actuator life testbeds for measuring actuator performance
   and conducting fatigue life testing.

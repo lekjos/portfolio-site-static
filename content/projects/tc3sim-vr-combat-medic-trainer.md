@@ -2,6 +2,7 @@
 title: TC3Sim VR Combat Medic Trainer
 slug: tc3sim-vr-combat-medic-trainer
 date: '2022-03-11 16:57:43'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: The TC3Sim VR Medic Trainer allows army medics to train in VR, using their
   hands to naturally interact with the virtual patient.

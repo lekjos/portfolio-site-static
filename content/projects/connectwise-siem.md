@@ -2,6 +2,7 @@
 title: ConnectWise SIEM
 slug: connectwise-siem
 date: '2025-11-24 19:23:53'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: Current Position at ConnectWise
 tags:

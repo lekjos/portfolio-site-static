@@ -2,6 +2,7 @@
 title: Django Custom Admin Pages
 slug: django-custom-admin-pages
 date: '2025-11-24 19:24:34'
+modified: '2026-07-31 10:42:27'
 status: published
 gallery:
 - image: images/django_custom_admin_pages_pypi_GvTVNVX.png

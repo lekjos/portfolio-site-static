@@ -2,6 +2,7 @@
 title: NoJessery - Custom ERP
 slug: nojessery-custom-erp
 date: '2022-03-10 16:58:40'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: NoJessery is a custom ERP for a mid-sized moving company that automates processes
   and provides advanced reporting features to management.

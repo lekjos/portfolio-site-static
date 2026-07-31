@@ -2,6 +2,7 @@
 title: Tactile Telerobot
 slug: tactile-telerobot
 date: '2022-03-08 01:34:39'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: HaptX and Shadow Robot partnered to create the Tactile Telerobot, which allowed
   a user to control a robot and feel what it felt in real time.

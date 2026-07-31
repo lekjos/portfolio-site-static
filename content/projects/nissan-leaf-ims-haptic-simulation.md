@@ -2,6 +2,7 @@
 title: Nissan Leaf & IMS Haptic Simulation
 slug: nissan-leaf-ims-haptic-simulation
 date: '2022-03-11 17:01:20'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: HaptX partnered with Nissan to model the inside of multiple Nissan vehicles
   and let designers feel their designs prior to prototyping.

@@ -2,6 +2,7 @@
 title: Pump Panel Simulator
 slug: pump-panel-simulator
 date: '2022-03-08 01:34:39'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: HaptX built a realistic pump panel operations simulator in VR, that let pump
   operators train with the sense of touch, but without risking any equpment.

@@ -2,6 +2,7 @@
 title: Van LED Controller
 slug: van-led-controller
 date: '2025-11-24 19:23:43'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: This was just a fun side project. In 2020 I built out a camper van for climbing
   in Yosemite. Part of the build was a low-power RGB LED controller.

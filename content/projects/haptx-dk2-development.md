@@ -2,6 +2,7 @@
 title: HaptX DK2 Development
 slug: haptx-dk2-development
 date: '2025-11-18 15:50:02'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: The HaptX Gloves DK2 allow a user to feel what the see in VR and use their
   hands to naturally interact with the environment.

@@ -2,6 +2,7 @@
 title: Patents and IP
 slug: patents-and-ip
 date: '2025-11-24 19:24:52'
+modified: '2026-07-31 10:42:27'
 status: published
 summary: A short description of the patents I've worked on.
 tags:

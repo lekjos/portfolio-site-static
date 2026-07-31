@@ -1,0 +1,14 @@
+{%- set homepage_lastmod = (articles | map('lastmod') | list | max).strftime('%Y-%m-%d') if articles else '' -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{ SITEURL }}/</loc>
+    <lastmod>{{ homepage_lastmod }}</lastmod>
+  </url>
+  {%- for article in articles %}
+  <url>
+    <loc>{{ SITEURL }}/{{ article.url }}</loc>
+    <lastmod>{{ (article|lastmod).strftime('%Y-%m-%d') }}</lastmod>
+  </url>
+  {%- endfor %}
+</urlset>

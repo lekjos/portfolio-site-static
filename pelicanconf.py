@@ -28,6 +28,13 @@ def _load_data_body(name):
     return Markdown(output_format="html5").convert(body)
 
 
+def _lastmod(item):
+    """Jinja filter: the date that should drive sitemap <lastmod> — the
+    Modified: front matter field if present, else the content's date.
+    Never filesystem mtime, since Cloudflare clones fresh on every build."""
+    return item.modified if getattr(item, "modified", None) else item.date
+
+
 def _render_markdown(text):
     """Jinja filter: render one Markdown string inline, stripping the
     single wrapping <p> that python-markdown adds around short snippets
@@ -77,7 +84,11 @@ READERS = {"md": YAMLMarkdownReader}
 
 DEFAULT_PAGINATION = False
 
-JINJA_FILTERS = {"markdown": _render_markdown, "project_order": _order_by_slug_list}
+JINJA_FILTERS = {
+    "markdown": _render_markdown,
+    "project_order": _order_by_slug_list,
+    "lastmod": _lastmod,
+}
 JINJA_GLOBALS = {
     "RESUME": _load_data("resume"),
     "PROJECT_ORDER": PROJECT_ORDER,
@@ -93,11 +104,18 @@ ARTICLE_URL = "projects/{slug}/"
 ARTICLE_SAVE_AS = "projects/{slug}/index.html"
 
 # Portfolio images copied into content/images/ by scripts/import_content.py
-STATIC_PATHS = ["images"]
+STATIC_PATHS = ["images", "extra/robots.txt", "extra/_redirects"]
+
+# Serve these at the site root instead of under their content/ path.
+EXTRA_PATH_METADATA = {
+    "extra/robots.txt": {"path": "robots.txt"},
+    "extra/_redirects": {"path": "_redirects"},
+}
 
 # Single-page portfolio site: no tag/category/author/archive listing pages,
 # no per-tag/category/author pages, and no Atom/RSS feeds.
-DIRECT_TEMPLATES = ["index"]
+DIRECT_TEMPLATES = ["index", "sitemap"]
+SITEMAP_SAVE_AS = "sitemap.xml"
 CATEGORY_SAVE_AS = ""
 TAG_SAVE_AS = ""
 AUTHOR_SAVE_AS = ""
