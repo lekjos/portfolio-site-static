@@ -104,11 +104,12 @@ ARTICLE_URL = "projects/{slug}/"
 ARTICLE_SAVE_AS = "projects/{slug}/index.html"
 
 # Portfolio images copied into content/images/ by scripts/import_content.py
-STATIC_PATHS = ["images", "extra/robots.txt"]
+STATIC_PATHS = ["images", "extra/robots.txt", "extra/CNAME"]
 
 # Serve these at the site root instead of under their content/ path.
 EXTRA_PATH_METADATA = {
     "extra/robots.txt": {"path": "robots.txt"},
+    "extra/CNAME": {"path": "CNAME"},
 }
 
 # Single-page portfolio site: no tag/category/author/archive listing pages,
