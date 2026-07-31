@@ -1,0 +1,22 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../portfolio-site"
+		}
+	],
+	"settings": {
+		"files.associations": {
+			"**/themes/**/*.html": "jinja-html",
+			"**/templates/**/*.html": "django-html"
+		},
+		"search.exclude": {
+			"django-site (reference)/**/migrations": true,
+			"**/output": true,
+			"**/__pycache__": true
+		},
+    	"cSpell.words": ["pelican", "posthog", "jinja"]
+  	}
+}

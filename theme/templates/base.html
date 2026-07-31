@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>{% block title %}Kjos | Engineering, Data, and Strategy{% endblock %}</title>
+
+  <link rel="canonical" href="{{ SITEURL }}/{% block canonical_path %}{% endblock %}">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ SITEURL }}/theme/img/apple-touch-icon.png">
+  <meta name="description" content="{% block page_description %}Engineering, Data Science, Operations, and Strategy Consulting.{% endblock %}">
+  <meta name="keywords" content="{% block keywords %}engineering,technology,strategy,consulting,portfolio,resume,python,django,haptics,haptic,virtual reality{% endblock %}">
+  <meta name="author" content="Leif Kjos">
+  <meta itemprop="thumbnailUrl" content="{{ SITEURL }}/theme/img/profile-img.jpg">
+
+  <meta property="og:site_name" content="Leif Kjos">
+  <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ self.page_description() }}{% endblock %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:url" content="{{ SITEURL }}/{{ self.canonical_path() }}">
+  <meta property="og:image" content="{{ SITEURL }}/theme/img/profile-img.jpg">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:locale" content="en_US">
+
+  <meta property="twitter:title" content="{{ self.title() }}">
+  <meta property="twitter:description" content="{{ self.page_description() }}">
+  <meta property="twitter:card" content="summary">
+  <meta property="twitter:url" content="{{ SITEURL }}/{{ self.canonical_path() }}">
+  <meta property="twitter:image" content="{{ SITEURL }}/theme/img/profile-img.jpg">
+
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+  <!-- Favicons -->
+  <link href="{{ SITEURL }}/theme/img/favicon.ico" rel="icon">
+  <link href="{{ SITEURL }}/theme/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ SITEURL }}/theme/vendor/aos/aos.css" rel="stylesheet">
+  <link href="{{ SITEURL }}/theme/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ SITEURL }}/theme/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="{{ SITEURL }}/theme/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="{{ SITEURL }}/theme/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="{{ SITEURL }}/theme/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  {% block extrastyle %}{% endblock %}
+
+  <!-- Template Main CSS File -->
+  <link href="{{ SITEURL }}/theme/css/style.css" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: iPortfolio - v3.7.0
+  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  <!-- Posthog script -->
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_wk9sl3AWCGbZQTUD98bpHTDrafW8N41dO5zh2jpZMGv',{api_host:'https://app.posthog.com'})
+  </script>
+</head>
+
+<body>
+
+  <!-- ======= Mobile nav toggle button ======= -->
+  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+
+  <!-- ======= Header ======= -->
+  <header id="header">
+    <div class="d-flex flex-column">
+      <div class="profile">
+        <h1 class="text-light mt-3"><a href="{{ SITEURL }}/">Leif Kjos</a></h1>
+        <div class="social-links mt-3 text-center">
+          <a target="_blank" href="https://github.com/lekjos/" class="github"><i class="bx bxl-github"></i></a>
+          <a target="_blank" href="https://www.linkedin.com/in/leif-kjos/" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+        </div>
+      </div>
+
+      <nav id="navbar" class="nav-menu navbar">
+        <ul>
+          <li><a href="{{ SITEURL }}/#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
+          <li><a href="{{ SITEURL }}/#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Portfolio</span></a></li>
+          <li><a href="{{ SITEURL }}/#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+          <li><a href="{{ SITEURL }}/#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+          <li><a href="{{ SITEURL }}/#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>
+          <li><a href="{{ SITEURL }}/#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
+        </ul>
+      </nav><!-- .nav-menu -->
+    </div>
+  </header><!-- End Header -->
+  {% block page_content %}
+  {% endblock %}
+  {% block footer %}
+    <!-- ======= Footer ======= -->
+    <footer id="footer">
+      <div class="container">
+        <div class="copyright">
+          <small>&copy; Copyright <span>iPortfolio</span></small>
+        </div>
+        <div class="credits">
+          <!-- All the links in the footer should remain intact. -->
+          <!-- You can delete the links only if you purchased the pro version. -->
+          <!-- Licensing information: https://bootstrapmade.com/license/ -->
+          <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/ -->
+          <small>Designed by <a target="_blank" href="https://bootstrapmade.com/">BootstrapMade</a></small>
+        </div>
+      </div>
+    </footer><!-- End  Footer -->
+  {% endblock %}
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  {% block js %}
+  <!-- Vendor JS Files -->
+  <script src="{{ SITEURL }}/theme/vendor/purecounter/purecounter.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/aos/aos.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/typed.js/typed.min.js"></script>
+  <script src="{{ SITEURL }}/theme/vendor/waypoints/noframework.waypoints.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="{{ SITEURL }}/theme/js/main.js"></script>
+  {% endblock %}
+  {% block extrajs %}
+  {% endblock %}
+
+</body>
+
+</html>
