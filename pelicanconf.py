@@ -31,7 +31,7 @@ def _load_data_body(name):
 def _lastmod(item):
     """Jinja filter: the date that should drive sitemap <lastmod> — the
     Modified: front matter field if present, else the content's date.
-    Never filesystem mtime, since Cloudflare clones fresh on every build."""
+    Never filesystem mtime, since CI clones fresh on every build."""
     return item.modified if getattr(item, "modified", None) else item.date
 
 
@@ -104,12 +104,11 @@ ARTICLE_URL = "projects/{slug}/"
 ARTICLE_SAVE_AS = "projects/{slug}/index.html"
 
 # Portfolio images copied into content/images/ by scripts/import_content.py
-STATIC_PATHS = ["images", "extra/robots.txt", "extra/_redirects"]
+STATIC_PATHS = ["images", "extra/robots.txt"]
 
 # Serve these at the site root instead of under their content/ path.
 EXTRA_PATH_METADATA = {
     "extra/robots.txt": {"path": "robots.txt"},
-    "extra/_redirects": {"path": "_redirects"},
 }
 
 # Single-page portfolio site: no tag/category/author/archive listing pages,
